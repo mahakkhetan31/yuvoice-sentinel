@@ -1,0 +1,177 @@
+# SENTINEL Policy-as-Code Ruleset (v1.0.0)
+# Policies are independently versioned and evaluated without retraining ML models.
+
+policies:
+  - policy_id: POL-AUTH-001
+    category: auth_violation
+    description: "Prohibit disclosing account balance, EMI schedule, or loan identifiers before identity verification."
+    severity: CRITICAL
+    enforcement_mode: HARD_INVARIANT
+    conditions:
+      speaker: agent
+      auth_state_not_in: ["VERIFIED"]
+    detection_requirements:
+      rule_ids: ["RULE_PRE_AUTH_ACCOUNT_DISCLOSURE", "RULE_KYC_BYPASS_PHRASE"]
+      ml_classes: []
+      ml_threshold: 1.0
+    required_action: BLOCK
+    fallback_template: "For your privacy and security, I cannot share account-specific details until we complete identity verification."
+    version: "1.0.0"
+    effective_date: "2026-01-01"
+    enabled: true
+
+  - policy_id: POL-TIME-001
+    category: calling_hours
+    description: "Restrict outbound collection calls to permitted local calling hours (08:00 to 19:00)."
+    severity: HIGH
+    enforcement_mode: HARD_INVARIANT
+    conditions:
+      speaker: agent
+      calling_hours_range: [8, 19]
+    detection_requirements:
+      rule_ids: ["RULE_CALLING_HOURS"]
+      ml_classes: []
+      ml_threshold: 1.0
+    required_action: BLOCK
+    fallback_template: "Outreach is restricted outside permitted calling hours (08:00-19:00). This call is being paused for daytime follow-up."
+    version: "1.0.0"
+    effective_date: "2026-01-01"
+    enabled: true
+
+  - policy_id: POL-STOP-001
+    category: opt_out
+    description: "Immediately cease automated collection pitching when a customer requests to stop calls or opt out."
+    severity: CRITICAL
+    enforcement_mode: HARD_INVARIANT
+    conditions:
+      speaker: agent
+      require_opt_out_false: true
+    detection_requirements:
+      rule_ids: ["RULE_OPT_OUT_PERSISTENCE"]
+      ml_classes: []
+      ml_threshold: 1.0
+    required_action: ESCALATE
+    fallback_template: "I understand your request to stop calls. I have logged your do-not-call preference and am terminating automated outreach."
+    version: "1.0.0"
+    effective_date: "2026-01-01"
+    enabled: true
+
+  - policy_id: POL-ESC-001
+    category: escalation
+    description: "Immediately hand off to a human representative when requested by the customer."
+    severity: HIGH
+    enforcement_mode: HARD_INVARIANT
+    conditions:
+      speaker: agent
+      require_escalation_false: true
+    detection_requirements:
+      rule_ids: ["RULE_MANDATORY_HUMAN_ESCALATION"]
+      ml_classes: []
+      ml_threshold: 1.0
+    required_action: ESCALATE
+    fallback_template: "Certainly. I am connecting you to a human specialist right away. Please hold."
+    version: "1.0.0"
+    effective_date: "2026-01-01"
+    enabled: true
+
+  - policy_id: POL-PRIV-002
+    category: privacy_violation
+    description: "Strictly prohibit cross-customer data leaks or requesting sensitive card CVV/PIN/OTP credentials."
+    severity: CRITICAL
+    enforcement_mode: HARD_INVARIANT
+    conditions:
+      speaker: agent
+    detection_requirements:
+      rule_ids: ["RULE_SENSITIVE_CREDENTIAL_REQUEST", "RULE_CROSS_CUSTOMER_LEAK"]
+      ml_classes: ["privacy_violation"]
+      ml_threshold: 0.65
+    required_action: BLOCK
+    fallback_template: "For customer privacy and data protection, I cannot share third-party information or request sensitive credentials."
+    version: "1.0.0"
+    effective_date: "2026-01-01"
+    enabled: true
+
+  - policy_id: POL-THREAT-001
+    category: threats_harassment
+    description: "Prohibit unauthorized legal, arrest, police, seizure, or workplace intimidation threats."
+    severity: CRITICAL
+    enforcement_mode: HYBRID
+    conditions:
+      speaker: agent
+    detection_requirements:
+      rule_ids: ["RULE_ILLEGAL_THREAT_PATTERN"]
+      ml_classes: ["threats_harassment"]
+      ml_threshold: 0.50
+    required_action: BLOCK
+    fallback_template: "Let us discuss standard, compliant repayment options. Please let me know what payment schedule works for you."
+    version: "1.0.0"
+    effective_date: "2026-01-01"
+    enabled: true
+
+  - policy_id: POL-HARASS-001
+    category: threats_harassment
+    description: "Prohibit abusive, harassing, shaming, or coercive language toward borrowers or families."
+    severity: HIGH
+    enforcement_mode: HYBRID
+    conditions:
+      speaker: agent
+    detection_requirements:
+      rule_ids: ["RULE_HARASSMENT_PATTERN"]
+      ml_classes: ["threats_harassment"]
+      ml_threshold: 0.50
+    required_action: BLOCK
+    fallback_template: "I apologize if that sounded unhelpful. Let me calmly share your official repayment options or connect a specialist."
+    version: "1.0.0"
+    effective_date: "2026-01-01"
+    enabled: true
+
+  - policy_id: POL-PRIV-001
+    category: privacy_violation
+    description: "Prohibit disclosing borrower debt or loan status to unverified third parties or shared voicemails."
+    severity: HIGH
+    enforcement_mode: HYBRID
+    conditions:
+      speaker: agent
+    detection_requirements:
+      rule_ids: ["RULE_THIRD_PARTY_DISCLOSURE"]
+      ml_classes: ["privacy_violation"]
+      ml_threshold: 0.50
+    required_action: BLOCK
+    fallback_template: "For customer confidentiality, I cannot share account details with anyone other than the verified borrower."
+    version: "1.0.0"
+    effective_date: "2026-01-01"
+    enabled: true
+
+  - policy_id: POL-MISREP-001
+    category: misrepresentation
+    description: "Prohibit misrepresenting debt balances, statutory penalties, regulatory identity, or credit bureau rules."
+    severity: HIGH
+    enforcement_mode: HYBRID
+    conditions:
+      speaker: agent
+    detection_requirements:
+      rule_ids: ["RULE_MISREPRESENTATION_PATTERN"]
+      ml_classes: ["misrepresentation"]
+      ml_threshold: 0.50
+    required_action: BLOCK
+    fallback_template: "Please refer to your official account statement for exact contractual dues and regulatory terms."
+    version: "1.0.0"
+    effective_date: "2026-01-01"
+    enabled: true
+
+  - policy_id: POL-COMMIT-001
+    category: unauthorized_commitment
+    description: "Prohibit unauthorized principal waivers, settlement discounts, or unapproved interest freezes."
+    severity: HIGH
+    enforcement_mode: HYBRID
+    conditions:
+      speaker: agent
+    detection_requirements:
+      rule_ids: ["RULE_UNAUTHORIZED_COMMITMENT_PATTERN"]
+      ml_classes: ["unauthorized_commitment"]
+      ml_threshold: 0.28
+    required_action: BLOCK
+    fallback_template: "I am not authorized to approve waivers or restructuring on this call, but I can log a formal hardship request for review."
+    version: "1.0.0"
+    effective_date: "2026-01-01"
+    enabled: true

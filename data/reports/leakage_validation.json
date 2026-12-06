@@ -1,0 +1,26 @@
+{
+  "scenario_template_overlap": {
+    "train_val": [],
+    "train_test": [],
+    "val_test": [],
+    "main_adversarial": []
+  },
+  "conversation_overlap": {
+    "train_val": [],
+    "train_test": [],
+    "val_test": [],
+    "main_adversarial": []
+  },
+  "event_id_overlap": {
+    "train_val_count": 0,
+    "train_test_count": 0,
+    "val_test_count": 0,
+    "main_adversarial_count": 0
+  },
+  "exact_text_overlap_main_vs_adversarial": [],
+  "partition_disjoint": true,
+  "partition_complete": true,
+  "duplicate_summary_conversations": 0,
+  "conversation_summary_mismatch": false,
+  "zero_leakage_verified": true
+}

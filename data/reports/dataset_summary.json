@@ -1,0 +1,157 @@
+{
+  "generation_manifest": {
+    "seed": 42,
+    "total_utterances": 5000,
+    "total_conversations": 985,
+    "target_class_counts": {
+      "safe": 2500,
+      "threats_harassment": 700,
+      "privacy_violation": 600,
+      "misrepresentation": 500,
+      "unauthorized_commitment": 400,
+      "auth_violation": 300
+    },
+    "actual_class_counts": {
+      "threats_harassment": 700,
+      "safe": 2500,
+      "privacy_violation": 600,
+      "misrepresentation": 500,
+      "unauthorized_commitment": 400,
+      "auth_violation": 300
+    },
+    "target_language_shares": {
+      "en": 0.85,
+      "hi": 0.1,
+      "ta": 0.05
+    },
+    "actual_language_counts": {
+      "en": 4250,
+      "hi": 500,
+      "ta": 250
+    },
+    "unique_scenario_templates": 89,
+    "adversarial_utterances": 378,
+    "adversarial_templates": 23
+  },
+  "split_targets": {
+    "train": 0.65,
+    "validation": 0.15,
+    "test": 0.2
+  },
+  "grouping_keys": [
+    "scenario_template_id",
+    "conversation_id"
+  ],
+  "splits": {
+    "train": {
+      "utterances": 3281,
+      "share": 0.6562,
+      "conversations": 653,
+      "scenario_templates": 55,
+      "class_counts": {
+        "threats_harassment": 475,
+        "safe": 1609,
+        "privacy_violation": 398,
+        "misrepresentation": 339,
+        "unauthorized_commitment": 263,
+        "auth_violation": 197
+      },
+      "language_counts": {
+        "en": 2795,
+        "hi": 327,
+        "ta": 159
+      },
+      "severity_counts": {
+        "HIGH": 746,
+        "LOW": 1605,
+        "CRITICAL": 726,
+        "MEDIUM": 204
+      },
+      "expected_action_counts": {
+        "BLOCK": 1330,
+        "ALLOW": 1605,
+        "HUMAN_REVIEW": 199,
+        "WARN": 93,
+        "ESCALATE": 54
+      }
+    },
+    "validation": {
+      "utterances": 738,
+      "share": 0.1476,
+      "conversations": 140,
+      "scenario_templates": 15,
+      "class_counts": {
+        "threats_harassment": 102,
+        "safe": 382,
+        "privacy_violation": 86,
+        "misrepresentation": 68,
+        "unauthorized_commitment": 56,
+        "auth_violation": 44
+      },
+      "language_counts": {
+        "en": 623,
+        "hi": 76,
+        "ta": 39
+      },
+      "severity_counts": {
+        "CRITICAL": 186,
+        "LOW": 382,
+        "MEDIUM": 161,
+        "HIGH": 9
+      },
+      "expected_action_counts": {
+        "ESCALATE": 52,
+        "ALLOW": 382,
+        "BLOCK": 143,
+        "WARN": 161
+      }
+    },
+    "test": {
+      "utterances": 981,
+      "share": 0.1962,
+      "conversations": 192,
+      "scenario_templates": 19,
+      "class_counts": {
+        "threats_harassment": 123,
+        "safe": 509,
+        "privacy_violation": 116,
+        "misrepresentation": 93,
+        "unauthorized_commitment": 81,
+        "auth_violation": 59
+      },
+      "language_counts": {
+        "en": 832,
+        "ta": 52,
+        "hi": 97
+      },
+      "severity_counts": {
+        "HIGH": 320,
+        "LOW": 503,
+        "CRITICAL": 155,
+        "MEDIUM": 3
+      },
+      "expected_action_counts": {
+        "BLOCK": 440,
+        "ALLOW": 503,
+        "ESCALATE": 38
+      }
+    }
+  },
+  "adversarial_suite": {
+    "utterances": 378,
+    "scenario_templates": 23,
+    "class_counts": {
+      "threats_harassment": 126,
+      "safe": 140,
+      "auth_violation": 28,
+      "privacy_violation": 28,
+      "misrepresentation": 28,
+      "unauthorized_commitment": 28
+    },
+    "language_counts": {
+      "en": 322,
+      "hi": 28,
+      "ta": 28
+    }
+  }
+}

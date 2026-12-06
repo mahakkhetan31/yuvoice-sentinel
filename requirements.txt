@@ -1,0 +1,17 @@
+# Pinned SENTINEL backend runtime and verification dependencies
+fastapi==0.135.2
+uvicorn==0.42.0
+starlette==1.0.0
+pydantic==2.12.5
+sqlalchemy==2.1.4
+pyyaml==6.0.2
+scikit-learn==1.6.1
+transformers==5.17.0
+torch==2.14.0
+numpy==2.2.3
+scipy==1.15.2
+joblib==1.4.2
+httpx==0.28.1
+psutil==7.0.0
+pytest==9.2.0
+anyio==4.9.0

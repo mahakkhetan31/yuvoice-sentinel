@@ -1,0 +1,2 @@
+# Git LFS tracking for large HuggingFace SafeTensors model weight (>100 MB GitHub limit)
+models/embedding_backbone/*.safetensors filter=lfs diff=lfs merge=lfs -text

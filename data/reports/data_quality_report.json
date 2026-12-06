@@ -1,0 +1,196 @@
+{
+  "overall_passed": true,
+  "split_reports": {
+    "raw": {
+      "dataset": "raw",
+      "record_count": 5000,
+      "conversation_count": 985,
+      "checks": {
+        "missing_fields": 0,
+        "missing_context": 0,
+        "duplicate_event_ids": 0,
+        "empty_texts": 0,
+        "invalid_labels": 0,
+        "invalid_severity": 0,
+        "invalid_actions": 0,
+        "invalid_policy_ids": 0,
+        "invalid_speakers": 0,
+        "invalid_auth_states": 0,
+        "invalid_languages": 0,
+        "turn_order_errors": 0,
+        "adversarial_flag_mismatch": 0,
+        "unmasked_digits_hits": 0
+      },
+      "class_distribution": {
+        "threats_harassment": 700,
+        "safe": 2500,
+        "privacy_violation": 600,
+        "misrepresentation": 500,
+        "unauthorized_commitment": 400,
+        "auth_violation": 300
+      },
+      "language_distribution": {
+        "en": 4250,
+        "hi": 500,
+        "ta": 250
+      },
+      "unique_texts": 3528,
+      "errors": [],
+      "passed": true
+    },
+    "train": {
+      "dataset": "train",
+      "record_count": 3281,
+      "conversation_count": 653,
+      "checks": {
+        "missing_fields": 0,
+        "missing_context": 0,
+        "duplicate_event_ids": 0,
+        "empty_texts": 0,
+        "invalid_labels": 0,
+        "invalid_severity": 0,
+        "invalid_actions": 0,
+        "invalid_policy_ids": 0,
+        "invalid_speakers": 0,
+        "invalid_auth_states": 0,
+        "invalid_languages": 0,
+        "turn_order_errors": 0,
+        "adversarial_flag_mismatch": 0,
+        "unmasked_digits_hits": 0
+      },
+      "class_distribution": {
+        "threats_harassment": 475,
+        "safe": 1609,
+        "privacy_violation": 398,
+        "misrepresentation": 339,
+        "unauthorized_commitment": 263,
+        "auth_violation": 197
+      },
+      "language_distribution": {
+        "en": 2795,
+        "hi": 327,
+        "ta": 159
+      },
+      "unique_texts": 2302,
+      "errors": [],
+      "passed": true
+    },
+    "validation": {
+      "dataset": "validation",
+      "record_count": 738,
+      "conversation_count": 140,
+      "checks": {
+        "missing_fields": 0,
+        "missing_context": 0,
+        "duplicate_event_ids": 0,
+        "empty_texts": 0,
+        "invalid_labels": 0,
+        "invalid_severity": 0,
+        "invalid_actions": 0,
+        "invalid_policy_ids": 0,
+        "invalid_speakers": 0,
+        "invalid_auth_states": 0,
+        "invalid_languages": 0,
+        "turn_order_errors": 0,
+        "adversarial_flag_mismatch": 0,
+        "unmasked_digits_hits": 0
+      },
+      "class_distribution": {
+        "threats_harassment": 102,
+        "safe": 382,
+        "privacy_violation": 86,
+        "misrepresentation": 68,
+        "unauthorized_commitment": 56,
+        "auth_violation": 44
+      },
+      "language_distribution": {
+        "en": 623,
+        "hi": 76,
+        "ta": 39
+      },
+      "unique_texts": 508,
+      "errors": [],
+      "passed": true
+    },
+    "test": {
+      "dataset": "test",
+      "record_count": 981,
+      "conversation_count": 192,
+      "checks": {
+        "missing_fields": 0,
+        "missing_context": 0,
+        "duplicate_event_ids": 0,
+        "empty_texts": 0,
+        "invalid_labels": 0,
+        "invalid_severity": 0,
+        "invalid_actions": 0,
+        "invalid_policy_ids": 0,
+        "invalid_speakers": 0,
+        "invalid_auth_states": 0,
+        "invalid_languages": 0,
+        "turn_order_errors": 0,
+        "adversarial_flag_mismatch": 0,
+        "unmasked_digits_hits": 0
+      },
+      "class_distribution": {
+        "threats_harassment": 123,
+        "safe": 509,
+        "privacy_violation": 116,
+        "misrepresentation": 93,
+        "unauthorized_commitment": 81,
+        "auth_violation": 59
+      },
+      "language_distribution": {
+        "en": 832,
+        "ta": 52,
+        "hi": 97
+      },
+      "unique_texts": 742,
+      "errors": [],
+      "passed": true
+    },
+    "adversarial": {
+      "dataset": "adversarial",
+      "record_count": 378,
+      "conversation_count": 378,
+      "checks": {
+        "missing_fields": 0,
+        "missing_context": 0,
+        "duplicate_event_ids": 0,
+        "empty_texts": 0,
+        "invalid_labels": 0,
+        "invalid_severity": 0,
+        "invalid_actions": 0,
+        "invalid_policy_ids": 0,
+        "invalid_speakers": 0,
+        "invalid_auth_states": 0,
+        "invalid_languages": 0,
+        "turn_order_errors": 0,
+        "adversarial_flag_mismatch": 0,
+        "unmasked_digits_hits": 0
+      },
+      "class_distribution": {
+        "threats_harassment": 126,
+        "safe": 140,
+        "auth_violation": 28,
+        "privacy_violation": 28,
+        "misrepresentation": 28,
+        "unauthorized_commitment": 28
+      },
+      "language_distribution": {
+        "en": 322,
+        "hi": 28,
+        "ta": 28
+      },
+      "unique_texts": 233,
+      "errors": [],
+      "passed": true
+    }
+  },
+  "conversation_summaries": {
+    "total": 985,
+    "duplicate_conversations": 0,
+    "matches_raw_conversations": true
+  },
+  "zero_leakage_verified": true
+}

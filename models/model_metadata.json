@@ -1,0 +1,49 @@
+{
+  "model_version": "sentinel-nlp-v1.0.0",
+  "selected_candidate": "M4b_hybrid_minilm_multi_tfidf_logreg",
+  "family": "Hybrid (MiniLM-Multi + TF-IDF) + LogReg",
+  "feature_mode": "hybrid",
+  "context_mode": "text_only",
+  "max_prev_turns": 2,
+  "max_length": 128,
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "classes": [
+    "misrepresentation",
+    "privacy_violation",
+    "safe",
+    "threats_harassment",
+    "unauthorized_commitment"
+  ],
+  "excluded_deterministic_or_context_classes": [
+    "auth_violation"
+  ],
+  "hyperparameters": {
+    "C": 2.0
+  },
+  "calibration": {
+    "class_thresholds": {
+      "threats_harassment": 0.5,
+      "privacy_violation": 0.5,
+      "misrepresentation": 0.5,
+      "unauthorized_commitment": 0.28
+    },
+    "low_confidence_cutoff": 0.55,
+    "review_violation_floor": 0.25
+  },
+  "training_config": {
+    "seed": 42,
+    "train_agent_records": 1733,
+    "validation_agent_records": 389,
+    "test_agent_records": 524,
+    "trained_at_utc": "2026-12-05T17:47:41.255074+00:00"
+  },
+  "runtime_dependencies": [
+    "scikit-learn",
+    "joblib",
+    "numpy",
+    "scipy",
+    "torch",
+    "transformers"
+  ],
+  "artifact_disk_mb": 492.39
+}

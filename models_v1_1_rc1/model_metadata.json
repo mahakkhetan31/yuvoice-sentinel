@@ -1,0 +1,45 @@
+{
+  "model_version": "sentinel-nlp-v1.1.0-rc1",
+  "base_model_version": "sentinel-nlp-v1.0.0",
+  "selected_candidate": "M4b_hybrid_minilm_multi_tfidf_logreg_clause_scoped",
+  "family": "Hybrid (MiniLM-Multi + TF-IDF) + LogReg + Clause-Scoped Negation/Attribution Guard",
+  "feature_mode": "hybrid",
+  "context_mode": "text_only",
+  "clause_scope_refinement": true,
+  "max_prev_turns": 2,
+  "max_length": 128,
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "embedding_backbone_path": "../models/embedding_backbone",
+  "classes": [
+    "misrepresentation",
+    "privacy_violation",
+    "safe",
+    "threats_harassment",
+    "unauthorized_commitment"
+  ],
+  "excluded_deterministic_or_context_classes": [
+    "auth_violation"
+  ],
+  "hyperparameters": {
+    "C": 2.0
+  },
+  "calibration": {
+    "class_thresholds": {
+      "threats_harassment": 0.5,
+      "privacy_violation": 0.5,
+      "misrepresentation": 0.5,
+      "unauthorized_commitment": 0.28
+    },
+    "low_confidence_cutoff": 0.55,
+    "review_violation_floor": 0.25,
+    "threshold_review_note": "Retained unauthorized_commitment=0.28 per validation sweep (0.8631 vs 0.8595 Macro-F1 at >=0.35; 0 FP difference on validation)."
+  },
+  "runtime_dependencies": [
+    "scikit-learn",
+    "joblib",
+    "numpy",
+    "scipy",
+    "torch",
+    "transformers"
+  ]
+}
