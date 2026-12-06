@@ -42,7 +42,7 @@ Detailed tables appear in [`FINAL_METRICS_AND_BENCHMARKS.md`](file:///c:/Users/k
 
 ## 4. Known Limitations & Post-Competition Roadmap
 
-Full details appear in [`KNOWN_LIMITATIONS.md`](file:///c:/Users/kheta/OneDrive/Desktop/YuVoice/KNOWN_LIMITATIONS.md) and [`PHASE_3_5_ROADMAP.md`](file:///c:/Users/kheta/OneDrive/Desktop/YuVoice/PHASE_3_5_ROADMAP.md):
+Full details appear in [`KNOWN_LIMITATIONS.md`](KNOWN_LIMITATIONS.md):
 - Residual adversarial Safe-FPR (`0.2357`) on unseen paraphrased negations/sarcasm; `hi`/`ta` class scarcity and lack of native Devanagari/Tamil Unicode rows; `36.5%` test `review_recommended` volume; local single-node SQLite measurements vs. 100k-call distributed PostgreSQL + ONNX INT8 deployment; no local `docker` CLI or Chrome remote debugging enabled on this dev host.
 
 ---
@@ -50,7 +50,7 @@ Full details appear in [`KNOWN_LIMITATIONS.md`](file:///c:/Users/kheta/OneDrive/
 ## 5. Final Submission Checklist
 
 - [x] **Project Description & Independent Positioning:** Stated clearly; no official Yubi integration claims.
-- [x] **Synthetic Dataset & Leakage Audit:** 5,000 main utterances + 378 adversarial examples verified zero-leakage ([`DATASET_DOCUMENTATION.md`](file:///c:/Users/kheta/OneDrive/Desktop/YuVoice/DATASET_DOCUMENTATION.md)).
+- [x] **Synthetic Dataset & Leakage Audit:** 5,000 main utterances + 378 adversarial examples verified zero-leakage (`data/reports/leakage_validation.json`).
 - [x] **Baseline & Optimized NLP Candidates:** `sentinel-nlp-v1.0.0` preserved intact in [`models/`](file:///c:/Users/kheta/OneDrive/Desktop/YuVoice/models); `sentinel-nlp-v1.1.0-rc1` validated in [`models_v1_1_rc1/`](file:///c:/Users/kheta/OneDrive/Desktop/YuVoice/models_v1_1_rc1).
 - [x] **FastAPI Enforcement Backend & Hardening:** All APIs, `I1–I10`, PII redaction, retention lifecycle, `39/39` `pytest` passing.
 - [x] **React + TypeScript Enterprise Frontend:** All 7 interactive pages built (`tsc -b && vite build` clean) & E2E Scenarios `A–H` verified through Vite proxy.

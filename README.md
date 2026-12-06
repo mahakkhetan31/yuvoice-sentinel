@@ -142,7 +142,7 @@ Full methodology and dataset splits appear in [FINAL_METRICS_AND_BENCHMARKS.md](
 
 ## 10. Configuration, Security & Limitations
 
-- **Configuration:** Copy `.env.example` to `.env`. Setting `SENTINEL_ENV=production` fails closed at startup unless `SENTINEL_API_KEY` (`>= 16` chars) and explicit `SENTINEL_CORS_ORIGINS` are configured ([SECURITY_AND_PRIVACY.md](SECURITY_AND_PRIVACY.md)).
+- **Configuration:** Copy `.env.example` to `.env`. Setting `SENTINEL_ENV=production` fails closed at startup unless `SENTINEL_API_KEY` (`>= 16` chars) and explicit `SENTINEL_CORS_ORIGINS` are configured.
 - **Privacy & Integrity:** `redact_pii()` and `redact_metadata()` mask Aadhaar, PAN, phones, cards, emails, and OTP/CVV/PINs before DB persistence; `audit_logs` forbids updates/deletes via SQLite triggers.
 - **Known Limitations:** Residual adversarial paraphrased false positives (`23.57%` Safe FPR), scarce non-Latin training rows (Hindi Devanagari / Tamil script), single-node SQLite WAL deployment without distributed Redis state, and unverified container build locally ([KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md)).
 
@@ -150,10 +150,11 @@ Full methodology and dataset splits appear in [FINAL_METRICS_AND_BENCHMARKS.md](
 
 ## 11. Documentation Index
 
-- [SUBMISSION.md](SUBMISSION.md) — Concise Yubi competition submission (`<= 800` words)
-- [SYSTEM_ARCHITECTURE.md](SYSTEM_ARCHITECTURE.md) & [BACKEND_ARCHITECTURE.md](BACKEND_ARCHITECTURE.md)
-- [MODEL_DOCUMENTATION.md](MODEL_DOCUMENTATION.md) & [MODEL_REGRESSION_RESULTS.md](MODEL_REGRESSION_RESULTS.md)
-- [FINAL_METRICS_AND_BENCHMARKS.md](FINAL_METRICS_AND_BENCHMARKS.md) & [PERFORMANCE_REPORT.md](PERFORMANCE_REPORT.md)
-- [SECURITY_AND_PRIVACY.md](SECURITY_AND_PRIVACY.md) & [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md)
-- [END_TO_END_TEST_REPORT.md](END_TO_END_TEST_REPORT.md) & [BULK_TEST_RUNNER_REPORT.md](BULK_TEST_RUNNER_REPORT.md)
-- [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) & [PROJECT_STATUS.md](PROJECT_STATUS.md)
+- [SUBMISSION.md](SUBMISSION.md) — Competition submission summary (`<= 800` words)
+- [FINAL_PROJECT_REPORT.md](FINAL_PROJECT_REPORT.md) — End-to-end project summary and checklist
+- [SYSTEM_ARCHITECTURE.md](SYSTEM_ARCHITECTURE.md) — Architecture, modules, and runtime pipeline
+- [MODEL_DOCUMENTATION.md](MODEL_DOCUMENTATION.md) & [MODEL_REGRESSION_RESULTS.md](MODEL_REGRESSION_RESULTS.md) — Model training, calibration, and `v1.0.0` vs. `v1.1.0-rc1` verification
+- [FINAL_METRICS_AND_BENCHMARKS.md](FINAL_METRICS_AND_BENCHMARKS.md) — Held-out, adversarial, regression, and HTTP latency metrics
+- [END_TO_END_TEST_REPORT.md](END_TO_END_TEST_REPORT.md) — End-to-end integration test outcomes
+- [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md) & [DEMO_SCRIPT.md](DEMO_SCRIPT.md) — Environment configuration and presentation walkthrough
+- [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) & [PROJECT_STATUS.md](PROJECT_STATUS.md) — Scope boundaries and milestone tracking
