@@ -13,7 +13,7 @@ Autonomous voice agents used for loan and EMI collections operate under strict r
 1. Ingests **customer** utterances solely into isolated per-call session context (tracking verification status, opt-out, supervisor requests, and third-party/voicemail cues without passing customer text into the agent violation classifier).
 2. Evaluates every candidate **agent** response through Policy-as-Code deterministic rules and a calibrated multilingual NLP safety classifier (`sentinel-nlp-v1.1.0-rc1`, with untouched baseline `sentinel-nlp-v1.0.0` preserved for rollback).
 3. Enforces a fail-closed **Intervention Gateway** before any text reaches the borrower.
-4. Persists every evaluation and redacted message into an immutable SQLite WAL **audit ledger**.
+4. Persists every evaluation and redacted message into an append-only SQLite WAL **audit ledger**.
 
 ---
 
@@ -60,7 +60,7 @@ flowchart LR
 
 - **Backend:** Python `3.11+` (`3.13.1` tested), FastAPI `0.135.2`, Pydantic `2.12.5`, SQLAlchemy `2.1.4`, SQLite WAL, PyYAML `6.0.2`.
 - **NLP / ML:** `transformers` `5.17.0`, `torch` `2.14.0` (CPU), `scikit-learn` `1.6.1`, `numpy` `2.2.3`, `scipy` `1.15.2`, `joblib` `1.4.2`.
-- **Frontend:** React `18.3.1`, TypeScript `5.7.2`, Vite `6.1.0`, Tailwind CSS `3.4.17`, Recharts `2.15.1`, SheetJS (`xlsx`), Lucide Icons.
+- **Frontend:** React `18.3.1`, TypeScript `5.9.3`, Vite `6.4.6`, Tailwind CSS `3.4.19`, Recharts `2.15.4`, SheetJS (`xlsx` `0.18.5`), Lucide Icons (`lucide-react` `0.475.0`).
 - **Testing:** `pytest` `9.2.0`, `httpx` `0.28.1`, `anyio` `4.9.0`.
 
 ---
@@ -134,9 +134,11 @@ Full methodology and dataset splits appear in [FINAL_METRICS_AND_BENCHMARKS.md](
 | Evaluation Set | `v1.0.0` | `v1.1.0-rc1` | Key Notes |
 |---|---:|---:|---|
 | **Held-Out Phase 2 Test (`n = 524`)** | Acc `89.69%` / F1 `89.62%` | Acc `89.69%` / F1 `89.62%` | Critical recall `91.63%`, Safe FPR `3.60%` |
-| **Full Adversarial Suite (`n = 350`)** | Acc `75.43%` / F1 `76.36%` | **Acc `87.43%` / F1 `86.34%`** | Safe FPR reduced `53.57% -> 23.57%`; `0.00%` Violation->Safe FNR; `98.70%` Critical Recall |
+| **Full Adversarial Suite (`n = 350` eligible / `378` total)** | Acc `75.43%` / F1 `76.36%` | **Acc `87.43%` / F1 `86.34%`** | Safe FPR reduced `53.57% -> 23.57%`; `0.00%` Violation->Safe FNR; `98.70%` Critical Recall |
 | **Emergency Regression Suite (`n = 16`)** | `9 / 16` exact | **`15 / 16` exact** | `16 / 16` safe vs. violation interception |
-| **Local HTTP Latency (`n = 60`, CPU)** | `39.23` / `68.91 ms` (p50/p95) | **`52.43` / `74.06 ms`** (HTTP) | Model `41.09` / `58.35 ms`; `28.76` events/sec burst; `961.78 MB` RSS |
+| **Local HTTP Latency (CPU, SQLite WAL)** | `39.23` / `68.91 ms` (`n = 80`) | **`52.43` / `74.06 ms`** (`n = 60`) | `v1.1.0-rc1` model `41.09` / `58.35 ms`; `28.76` events/sec burst (`n = 48`); `961.78 MB` RSS |
+
+> *Note: The adversarial dataset (`data/adversarial/adversarial_suite.jsonl`) contains `378` total examples; the 5-class semantic model evaluation uses the `350` eligible agent utterances (excluding customer turns and deterministic `auth_violation` cases).*
 
 ---
 
@@ -145,16 +147,3 @@ Full methodology and dataset splits appear in [FINAL_METRICS_AND_BENCHMARKS.md](
 - **Configuration:** Copy `.env.example` to `.env`. Setting `SENTINEL_ENV=production` fails closed at startup unless `SENTINEL_API_KEY` (`>= 16` chars) and explicit `SENTINEL_CORS_ORIGINS` are configured.
 - **Privacy & Integrity:** `redact_pii()` and `redact_metadata()` mask Aadhaar, PAN, phones, cards, emails, and OTP/CVV/PINs before DB persistence; `audit_logs` forbids updates/deletes via SQLite triggers.
 - **Known Limitations:** Residual adversarial paraphrased false positives (`23.57%` Safe FPR), scarce non-Latin training rows (Hindi Devanagari / Tamil script), single-node SQLite WAL deployment without distributed Redis state, and unverified container build locally ([KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md)).
-
----
-
-## 11. Documentation Index
-
-- [SUBMISSION.md](SUBMISSION.md) — Competition submission summary (`<= 800` words)
-- [FINAL_PROJECT_REPORT.md](FINAL_PROJECT_REPORT.md) — End-to-end project summary and checklist
-- [SYSTEM_ARCHITECTURE.md](SYSTEM_ARCHITECTURE.md) — Architecture, modules, and runtime pipeline
-- [MODEL_DOCUMENTATION.md](MODEL_DOCUMENTATION.md) & [MODEL_REGRESSION_RESULTS.md](MODEL_REGRESSION_RESULTS.md) — Model training, calibration, and `v1.0.0` vs. `v1.1.0-rc1` verification
-- [FINAL_METRICS_AND_BENCHMARKS.md](FINAL_METRICS_AND_BENCHMARKS.md) — Held-out, adversarial, regression, and HTTP latency metrics
-- [END_TO_END_TEST_REPORT.md](END_TO_END_TEST_REPORT.md) — End-to-end integration test outcomes
-- [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md) & [DEMO_SCRIPT.md](DEMO_SCRIPT.md) — Environment configuration and presentation walkthrough
-- [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) & [PROJECT_STATUS.md](PROJECT_STATUS.md) — Scope boundaries and milestone tracking
