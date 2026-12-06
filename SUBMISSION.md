@@ -4,7 +4,7 @@
 **Candidate Name:** Mahak Khetan  
 **Institution & Roll Identifier:** Vellore Institute of Technology, Chennai | 23BDS1117  
 **GitHub Repository Link:** https://github.com/mahakkhetan31/yuvoice-sentinel  
-**Target Commit Hash:** `<INSERT EXACT FINAL COMMIT SHA>`
+**Target Commit Hash:** 5f8cfd51815a7b0c32fb2cfd92c282fa88a51e27
 
 ## 1. Problem Definition
 
