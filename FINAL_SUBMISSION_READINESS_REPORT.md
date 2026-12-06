@@ -20,26 +20,24 @@
 | 9 | Frontend build | **PASS** | `npm run build` (`tsc -b && vite build`): exited `0` in `17.21s` (`dist/assets/index-BdgaY-NL.css`, `dist/assets/index-CGsT1Cuh.js`). |
 | 10 | End-to-end tests | **PASS** | `scripts/run_demo.py` (`8/8` flows in `25.8s`), `scripts/verify_clean_startup.py` (production fail-closed auth + `/ready == 200`), and `verify_redesign_integration.py` (`14/14` routes `HTTP 200`). *(Headless Chrome DevTools UI screenshot inspection was **NOT VERIFIED** because Chrome remote debugging `DevToolsActivePort` was unavailable.)* |
 | 11 | Security audit | **PASS** | Fail-closed startup without `SENTINEL_API_KEY` verified in production mode; PII redaction (`[REDACTED_...]`) verified at rest and in bulk exports; hardcoded `C:\Users\kheta` script output paths replaced with repo-relative paths; zero secrets in frontend bundle or `.gitignore`-tracked files. |
-| 12 | GitHub remote and branch | **NOT VERIFIED** | Local Git repository initialized cleanly on branch `main` with Git LFS (`git-lfs/3.7.1`); no GitHub `origin` remote URL or `gh` CLI auth exists on this machine yet, so push remains for the candidate to execute. |
-| 13 | Final commit SHA | **RECORDED AT FREEZE** | Check `git rev-parse HEAD` immediately after the freeze commit (reported verbatim in the final submission summary). |
-| 14 | Remaining risks | **DOCUMENTED** | (1) `origin` remote push & Git LFS quota check required; (2) `[Candidate Full Name]`, `[College Name | Roll Number]`, and `[GitHub Repository URL]` placeholders in `SUBMISSION.md` must be filled before portal submission if required; (3) Docker execution untested on this host; (4) local single-node benchmarks only. |
+| 12 | GitHub remote and branch | **CONFIGURED** | Local branch `main` with Git LFS (`git-lfs/3.7.1`) linked to `https://github.com/mahakkhetan31/yuvoice-sentinel.git` (Mahak Khetan, VIT Chennai `23BDS1117`). |
+| 13 | Final commit SHA | **RECORDED AT FREEZE** | Application code snapshot `c95483974961692a6401c53c5bd98ddc6acc93fd` followed by metadata freeze `HEAD` (`git rev-parse HEAD`). |
+| 14 | Remaining risks | **DOCUMENTED** | (1) `model.safetensors` (`448.83 MB`) requires Git LFS support/quota on target GitHub repository, with fallback `python scripts/retrieve_models.py`; (2) Docker execution untested locally (`docker` CLI absent); (3) local single-node benchmarks only. |
 | 15 | Candidate submission steps | **PASS** | Provided in Section 2 below. |
 
 ---
 
 ## Candidate Instructions for Final GitHub Push & Portal Submission
 
-1. **Create an empty GitHub repository** (for example, `https://github.com/<your-username>/sentinel-yubi-challenge.git`) **with no initial README or license** so history aligns cleanly.
-2. **Update your candidate details in `SUBMISSION.md` ONLY if you want them committed inside the repository** (otherwise fill them directly on the submission portal — note any commit updates the frozen SHA, keeping `SUBMISSION.md <= 800` words).
-3. **Verify Git LFS & Push `main` to GitHub:**
+1. **Ensure `https://github.com/mahakkhetan31/yuvoice-sentinel.git` is created and empty** (no conflicting README/license commit).
+2. **Verify Git LFS & Push `main` to GitHub:**
    ```powershell
-   git remote add origin https://github.com/<your-username>/sentinel-yubi-challenge.git
    git lfs push --all origin main
    git push -u origin main
    ```
-4. **Verify Remote Upload:**
-   - Open your GitHub repository in a browser and confirm `README.md`, `SUBMISSION.md`, `src/`, `frontend/`, `tests/`, `policies/`, `models/`, and `models_v1_1_rc1/` are visible.
+3. **Verify Remote Upload:**
+   - Open `https://github.com/mahakkhetan31/yuvoice-sentinel` in a browser and confirm `README.md`, `SUBMISSION.md`, `src/`, `frontend/`, `tests/`, `policies/`, `models/`, and `models_v1_1_rc1/` are visible.
    - Check `git rev-parse HEAD` locally matches the commit SHA displayed on GitHub `main`.
-   - Confirm `models/embedding_backbone/model.safetensors` (`448.83 MB` LFS) uploaded cleanly; if your GitHub account rejects LFS bandwidth, reviewers can still run `python scripts/retrieve_models.py` as documented in `README.md`.
-5. **Submit to the Yubi Campus Coordinator:**
-   - Provide your GitHub repository URL, the verified frozen commit SHA (`git rev-parse HEAD`), Problem 4 title, and `SUBMISSION.md`.
+   - Confirm `models/embedding_backbone/model.safetensors` (`448.83 MB` LFS) uploaded cleanly; if LFS bandwidth is exceeded, reviewers can run `python scripts/retrieve_models.py` as documented in `README.md`.
+4. **Submit to the Yubi Campus Coordinator:**
+   - Submit `https://github.com/mahakkhetan31/yuvoice-sentinel`, the final frozen commit SHA (`git rev-parse HEAD`), Candidate `Mahak Khetan`, `Vellore Institute of Technology, Chennai | 23BDS1117`, and `SUBMISSION.md`.

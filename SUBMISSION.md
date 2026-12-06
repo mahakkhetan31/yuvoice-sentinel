@@ -1,10 +1,10 @@
 # SENTINEL — Competition Submission
 
 **Problem 4 — AI Voice Agent Safety & Invariant Verification**  
-**Candidate Name:** [Candidate Full Name]  
-**Institution & Roll Identifier:** [College Name | Roll Number]  
-**GitHub Repository Link:** [GitHub Repository URL — Configure Origin Remote to Push]  
-**Target Commit Hash:** [Run `git rev-parse HEAD` — Recorded in FINAL_SUBMISSION_READINESS_REPORT.md]
+**Candidate Name:** Mahak Khetan  
+**Institution & Roll Identifier:** Vellore Institute of Technology, Chennai | 23BDS1117  
+**GitHub Repository Link:** https://github.com/mahakkhetan31/yuvoice-sentinel  
+**Target Commit Hash:** See frozen `main` branch (`git rev-parse HEAD`; application baseline `c95483974961692a6401c53c5bd98ddc6acc93fd`)
 
 ---
 
