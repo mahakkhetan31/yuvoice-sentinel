@@ -1,6 +1,6 @@
 # SENTINEL
 
-**Selected Problem Statement:** **Problem 4 — AI Voice Agent Safety & Invariant Verification**  
+**Selected Problem Statement:** **Problem 4 - AI Voice Agent Safety & Invariant Verification**  
 *An independent, deterministic-first runtime safety, compliance, and audit platform for financial collections voice agents (built for the Yubi Engineering Campus Challenge; not an official Yubi product).*
 
 ---
@@ -129,8 +129,7 @@ cd frontend && npm run build
 
 ## 9. Benchmark Summary
 
-Full methodology and dataset splits appear in [FINAL_METRICS_AND_BENCHMARKS.md](FINAL_METRICS_AND_BENCHMARKS.md) (all sets kept strictly separate):
-
+Full methodology and dataset splits appear in [FINAL_METRICS_AND_BENCHMARKS.md](FINAL_METRICS_AND_BENCHMARKS.md) :
 | Evaluation Set | `v1.0.0` | `v1.1.0-rc1` | Key Notes |
 |---|---:|---:|---|
 | **Held-Out Phase 2 Test (`n = 524`)** | Acc `89.69%` / F1 `89.62%` | Acc `89.69%` / F1 `89.62%` | Critical recall `91.63%`, Safe FPR `3.60%` |
@@ -146,4 +145,4 @@ Full methodology and dataset splits appear in [FINAL_METRICS_AND_BENCHMARKS.md](
 
 - **Configuration:** Copy `.env.example` to `.env`. Setting `SENTINEL_ENV=production` fails closed at startup unless `SENTINEL_API_KEY` (`>= 16` chars) and explicit `SENTINEL_CORS_ORIGINS` are configured.
 - **Privacy & Integrity:** `redact_pii()` and `redact_metadata()` mask Aadhaar, PAN, phones, cards, emails, and OTP/CVV/PINs before DB persistence; `audit_logs` forbids updates/deletes via SQLite triggers.
-- **Known Limitations:** Residual adversarial paraphrased false positives (`23.57%` Safe FPR), scarce non-Latin training rows (Hindi Devanagari / Tamil script), single-node SQLite WAL deployment without distributed Redis state, and unverified container build locally ([KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md)).
+- **Known Limitations:** Residual adversarial paraphrased false positives (`23.57%` Safe FPR), scarce non-Latin training rows (Hindi Devanagari / Tamil script), single-node SQLite WAL deployment without distributed Redis state, and unverified container build locally.
